@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklists IPAP-CFI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-institucional: #1a4b8c;
+            --azul-claro: #e8f0fe;
+            --gris-claro: #f5f7fa;
+            --gris-medio: #e1e5eb;
+            --gris-oscuro: #2d3748;
+            --blanco: #ffffff;
+            --verde: #38a169;
+            --naranja: #ed8936;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gris-claro);
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--blanco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            max-height: 80px;
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        h1 {
+            color: var(--azul-institucional);
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--gris-oscuro);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .checklist-section {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: var(--azul-institucional);
+            border-bottom: 2px solid var(--azul-institucional);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .checklist-item {
+            margin-bottom: 20px;
+            border: 1px solid var(--gris-medio);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .checklist-header {
+            background-color: var(--azul-claro);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .checklist-header:hover {
+            background-color: #dbeafe;
+        }
+
+        .checklist-header input[type="checkbox"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checklist-header label {
+            font-weight: 500;
+            cursor: pointer;
+            flex-grow: 1;
+        }
+
+        .checklist-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            color: var(--azul-institucional);
+            transition: transform 0.3s;
+        }
+
+        .checklist-toggle.rotated {
+            transform: rotate(180deg);
+        }
+
+        .subtasks {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+
+        .subtasks.expanded {
+            max-height: 1000px;
+            padding: 15px;
+        }
+
+        .subtask {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+
+        .subtask:last-child {
+            margin-bottom: 0;
+        }
+
+        .subtask input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .subtask label {
+            cursor: pointer;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            background-color: var(--azul-institucional);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn:hover {
+            background-color: #0d3a73;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-secondary {
+            background-color: var(--gris-medio);
+            color: var(--gris-oscuro);
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e0;
+        }
+
+        .progress-container {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--azul-institucional);
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: var(--gris-medio);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--azul-institucional);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-weight: 500;
+        }
+
+        footer {
+            background-color: var(--azul-institucional);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Iconos simulados */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            text-align: center;
+        }
+
+        .checkmark {
+            color: var(--verde);
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+            
+            .print-only {
+                display: block;
+            }
+            
+            body {
+                background-color: white;
+            }
+            
+            .checklist-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .checklist-header {
+                background-color: #f0f0f0;
+            }
+            
+            .subtasks.expanded {
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src="https://aulavirtualipap.mendoza.gov.ar/moodle/pluginfile.php/1/core_admin/logo/0x200/1752249645/logoipap24.png" alt="Logo IPAP" class="logo">
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Checklists IPAP-CFI</h1>
+        <p class="subtitle">Seguimiento de tareas para el equipo docente y de diseño</p>
+        
+        <div class="progress-container">
+            <div class="progress-title">Progreso general</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% completado</div>
+        </div>
+
+        <section class="checklist-section">
+            <h2 class="section-title">
+                <span class="icon">📚</span>
+                TAREAS EQUIPO DOCENTE IPAP CFI
+            </h2>
+            
+            <div class="checklist-item">
+                <div class="checklist-header">
+                    <input type="checkbox" id="docente1" class="main-checkbox">
+                    <label for="docente1">Revisión de cada aula</label>
+                    <button class="checklist-toggle">▼</button>
+                </div>
+                <div class="subtasks">
+                    <div class="subtask">
+                        <input type="checkbox" id="docente1-1" class="subtask-checkbox">
+                        <label for="docente1-1">Punto de encuentro visible</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente1-2" class="subtask-checkbox">
+                        <label for="docente1-2">Requisitos de acreditación (participación/aprobación según Google Forms)</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente1-3" class="subtask-checkbox">
+                        <label for="docente1-3">Configuración de actividades y restricciones</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente1-4" class="subtask-checkbox">
+                        <label for="docente1-4">Banner de presentación y bienvenida</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente1-5" class="subtask-checkbox">
+                        <label for="docente1-5">Horarios de consulta presencial y sincrónica, bien visibles</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div class="checklist-header">
+                    <input type="checkbox" id="docente2" class="main-checkbox">
+                    <label for="docente2">Informar horarios</label>
+                    <button class="checklist-toggle">▼</button>
+                </div>
+                <div class="subtasks">
+                    <div class="subtask">
+                        <input type="checkbox" id="docente2-1" class="subtask-checkbox">
+                        <label for="docente2-1">Cronograma de clases presenciales en sala IPAP</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente2-2" class="subtask-checkbox">
+                        <label for="docente2-2">Horarios y enlaces a encuentros sincrónicos</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div class="checklist-header">
+                    <input type="checkbox" id="docente3" class="main-checkbox">
+                    <label for="docente3">Plan de acompañamiento del curso</label>
+                    <button class="checklist-toggle">▼</button>
+                </div>
+                <div class="subtasks">
+                    <div class="subtask">
+                        <input type="checkbox" id="docente3-1" class="subtask-checkbox">
+                        <label for="docente3-1">Estrategia de comunicación con participantes</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente3-2" class="subtask-checkbox">
+                        <label for="docente3-2">Canal de contacto planificado (foro, mail, videollamada, etc.)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div class="checklist-header">
+                    <input type="checkbox" id="docente4" class="main-checkbox">
+                    <label for="docente4">Evaluación</label>
+                    <button class="checklist-toggle">▼</button>
+                </div>
+                <div class="subtasks">
+                    <div class="subtask">
+                        <input type="checkbox" id="docente4-1" class="subtask-checkbox">
+                        <label for="docente4-1">Revisión de evaluación final asincrónica</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente4-2" class="subtask-checkbox">
+                        <label for="docente4-2">Diseño de evaluación presencial en IPAP</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente4-3" class="subtask-checkbox">
+                        <label for="docente4-3">Implementación de la evaluación en el aula</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente4-4" class="subtask-checkbox">
+                        <label for="docente4-4">Acompañar presencialmente durante el proceso</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div class="checklist-header">
+                    <input type="checkbox" id="docente5" class="main-checkbox">
+                    <label for="docente5">Completar lista de participación/aprobación</label>
+                    <button class="checklist-toggle">▼</button>
+                </div>
+                <div class="subtasks">
+                    <div class="subtask">
+                        <input type="checkbox" id="docente5-1" class="subtask-checkbox">
+                        <label for="docente5-1">Consolidar datos para sistema MXM</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div class="checklist-header">
+                    <input type="checkbox" id="docente6" class="main-checkbox">
+                    <label for="docente6">Informes parciales de aula y procesos</label>
+                    <button class="checklist-toggle">▼</button>
+                </div>
+                <div class="subtasks">
+                    <div class="subtask">
+                        <input type="checkbox" id="docente6-1" class="subtask-checkbox">
+                        <label for="docente6-1">Primer informe: 20 de diciembre</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="docente6-2" class="subtask-checkbox">
+                        <label for="docente6-2">Segundo informe: 20 de febrero</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="checklist-section">
+            <h2 class="section-title">
+                <span class="icon">🎨</span>
+                TAREAS DISEÑADORA EQUIPO IPAP-CFI
+            </h2>
+            
+            <div class="checklist-item">
+                <div class="checklist-header">
+                    <input type="checkbox" id="disenadora1" class="main-checkbox">
+                    <label for="disenadora1">Revisión de materiales creados 2024</label>
+                    <button class="checklist-toggle">▼</button>
+                </div>
+                <div class="subtasks">
+                    <!-- Sin subtareas específicas -->
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div class="checklist-header">
+                    <input type="checkbox" id="disenadora2" class="main-checkbox">
+                    <label for="disenadora2">Propuesta superadora o ampliada</label>
+                    <button class="checklist-toggle">▼</button>
+                </div>
+                <div class="subtasks">
+                    <div class="subtask">
+                        <input type="checkbox" id="disenadora2-1" class="subtask-checkbox">
+                        <label for="disenadora2-1">Analizar materiales anteriores</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="disenadora2-2" class="subtask-checkbox">
+                        <label for="disenadora2-2">Definir mejoras por claridad, estética o estructura</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div class="checklist-header">
+                    <input type="checkbox" id="disenadora3" class="main-checkbox">
+                    <label for="disenadora3">Análisis visual de EDM1/2/3/4</label>
+                    <button class="checklist-toggle">▼</button>
+                </div>
+                <div class="subtasks">
+                    <div class="subtask">
+                        <input type="checkbox" id="disenadora3-1" class="subtask-checkbox">
+                        <label for="disenadora3-1">Relación de los EDM con estética IPAP</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="disenadora3-2" class="subtask-checkbox">
+                        <label for="disenadora3-2">Propuesta de rediseño institucional</label>
+                    </div>
+                    <div class="subtask">
+                        <input type="checkbox" id="disenadora3-3" class="subtask-checkbox">
+                        <label for="disenadora3-3">Mantener líneas comunes y distintivos claros</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="controls">
+            <button id="saveBtn" class="btn">
+                <span class="icon">💾</span> Guardar progreso
+            </button>
+            <button id="resetBtn" class="btn btn-secondary">
+                <span class="icon">🔄</span> Reiniciar listas
+            </button>
+            <button id="printBtn" class="btn">
+                <span class="icon">🖨️</span> Imprimir/Exportar
+            </button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Micrositio interactivo IPAP-CFI - Checklists institucionales</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const toggleButtons = document.querySelectorAll('.checklist-toggle');
+            const saveBtn = document.getElementById('saveBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const printBtn = document.getElementById('printBtn');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            
+            // Cargar estado guardado
+            loadProgress();
+            
+            // Actualizar progreso
+            updateProgress();
+            
+            // Event listeners para checkboxes
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    // Si es un checkbox principal, marcar/desmarcar subtareas
+                    if (this.classList.contains('main-checkbox')) {
+                        const subtasks = this.closest('.checklist-item').querySelectorAll('.subtask-checkbox');
+                        subtasks.forEach(subtask => {
+                            subtask.checked = this.checked;
+                        });
+                    }
+                    
+                    // Actualizar progreso
+                    updateProgress();
+                    
+                    // Guardar estado
+                    saveProgress();
+                });
+            });
+            
+            // Event listeners para botones de despliegue
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const subtasks = this.closest('.checklist-item').querySelector('.subtasks');
+                    subtasks.classList.toggle('expanded');
+                    this.classList.toggle('rotated');
+                });
+            });
+            
+            // Botón guardar
+            saveBtn.addEventListener('click', function() {
+                saveProgress();
+                alert('Progreso guardado correctamente');
+            });
+            
+            // Botón reiniciar
+            resetBtn.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que deseas reiniciar todas las listas?')) {
+                    checkboxes.forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+                    updateProgress();
+                    localStorage.removeItem('ipapChecklistProgress');
+                    alert('Listas reiniciadas correctamente');
+                }
+            });
+            
+            // Botón imprimir
+            printBtn.addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Funciones
+            function updateProgress() {
+                const totalCheckboxes = document.querySelectorAll('input[type="checkbox"]').length;
+                const checkedCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked').length;
+                
+                if (totalCheckboxes > 0) {
+                    const progressPercentage = Math.round((checkedCheckboxes / totalCheckboxes) * 100);
+                    progressFill.style.width = `${progressPercentage}%`;
+                    progressText.textContent = `${progressPercentage}% completado`;
+                }
+            }
+            
+            function saveProgress() {
+                const progress = {};
+                checkboxes.forEach(checkbox => {
+                    progress[checkbox.id] = checkbox.checked;
+                });
+                localStorage.setItem('ipapChecklistProgress', JSON.stringify(progress));
+            }
+            
+            function loadProgress() {
+                const savedProgress = localStorage.getItem('ipapChecklistProgress');
+                if (savedProgress) {
+                    const progress = JSON.parse(savedProgress);
+                    checkboxes.forEach(checkbox => {
+                        if (progress.hasOwnProperty(checkbox.id)) {
+                            checkbox.checked = progress[checkbox.id];
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
